@@ -1,0 +1,36 @@
+import { create } from 'zustand';
+import { collection, getDocs, doc, getDoc } from 'firebase/firestore';
+import { db } from '../firebase';
+
+export const useBankStore = create((set, get) => ({
+  loans: [],
+  cards: [],
+  deposits: [],
+  news: [],
+  ecoCards: [],
+  bestCards: [],
+  services: {},
+  loading: false,
+
+  fetchHomeData: async () => {
+    if (get().news.length > 0 && get().ecoCards.length > 0) return;
+    set({ loading: true });
+    try {
+      const [ecoSnap, bestSnap, newsSnap] = await Promise.all([
+        getDocs(collection(db, 'ecoCards')),
+        getDocs(collection(db, 'bestCards')),
+        getDocs(collection(db, 'news')),
+      ]);
+
+      set({
+        ecoCards: ecoSnap.docs.map(d => ({ id: d.id, ...d.data() })),
+        bestCards: bestSnap.docs.map(d => ({ id: d.id, ...d.data() })),
+        news: newsSnap.docs.map(d => ({ id: d.id, ...d.data() })),
+        loading: false,
+      });
+    } catch (error) {
+      console.error('Սխալ գլխավոր էջի տվյալները բեռնելիս:', error);
+      set({ loading: false });
+    }
+  },
+
