@@ -34,3 +34,10 @@ export const useBankStore = create((set, get) => ({
     }
   },
 
+  fetchLoans: async () => {
+    if (get().loans.length > 0) return;
+    set({ loading: true });
+    const snap = await getDocs(collection(db, 'loans'));
+    set({ loans: snap.docs.map(d => ({ id: d.id, ...d.data() })), loading: false });
+  },
+
