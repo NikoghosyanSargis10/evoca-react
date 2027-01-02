@@ -24,7 +24,7 @@ export function Header() {
 
   return (
     <div className="w-full font-sans">
-      {/* Top Header */}
+
       <header className="hidden lg:flex justify-between items-center px-[60px] h-[50px] border-b border-[#ececec] text-[13px] font-semibold bg-white">
         <div className="flex items-center gap-7 h-full">
           <div className="relative h-full flex items-center cursor-pointer">
@@ -64,25 +64,23 @@ export function Header() {
             <option value="call" className="text-black font-normal">Պատվիրել զանգ</option>
           </select>
 
-          {/* Իքոններ (ճիշտ նույն տեսքով, ինչ նկարում է) */}
           <div className="flex items-center gap-4 ml-2 text-[#1f1f1f]">
-            {/* Location Pin */}
             <svg className="w-4 h-4 cursor-pointer hover:text-[#6400dc]" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
             </svg>
-            {/* Question Mark */}
+
             <svg className="w-4 h-4 cursor-pointer hover:text-[#6400dc]" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
             </svg>
-            {/* Globe */}
+           
             <svg className="w-4 h-4 cursor-pointer hover:text-[#6400dc]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/>
             </svg>
-            {/* Search */}
+        
             <svg className="w-4 h-4 cursor-pointer hover:text-[#6400dc]" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
               <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
             </svg>
-            {/* Hamburger 3 lines */}
+        
             <svg className="w-5 h-5 cursor-pointer hover:text-[#6400dc] ml-1" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path strokeLinecap="round" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
@@ -90,13 +88,12 @@ export function Header() {
         </div>
       </header>
 
-      {/* Main Sticky Header */}
       <nav className="sticky top-0 left-0 w-full h-[70px] z-40 bg-white flex justify-between lg:justify-between lg:px-[60px] items-center px-6 shadow-[0_4px_12px_rgba(0,0,0,0.03)]">
         <div className="flex items-center gap-10">
           <Link to="/">
             <img
               className="w-[140px] block cursor-pointer"
-              src="https://newmag.am"
+              src="https://upload.wikimedia.org/wikipedia/commons/2/28/Evocabank_logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
               alt="Evocabank Logo"
             />
           </Link>
